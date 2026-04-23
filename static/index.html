@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Research Agent — UI</title>
+
+    <!-- Load the 8-bit Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- Load Phaser.js Game Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #00ff88;
+            font-family: monospace;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #ffd700;
+        }
+
+        #log {
+            background: #0d0d1a;
+            padding: 1rem;
+            border: 1px solid #00ff88;
+            height: 300px;
+            overflow-y: auto;
+            border-radius: 4px;
+        }
+
+        input {
+            background: #0d0d1a;
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            padding: 0.5rem;
+            width: 400px;
+            font-family: monospace;
+        }
+
+        button {
+            background: #ffd700;
+            color: #1a1a2e;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+
+        .status {
+            color: #ffd700;
+        }
+
+        .error {
+            color: #ff4444;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎮 Pixel Research Agent</h1>
+    <p class="status" id="status">⚪ Connecting to server...</p>
+
+    <!-- 
+    ======================================================================
+    GAP 15: The Phaser Canvas Container
+    ======================================================================
+    We are moving from a DOM (Document Object Model) structure to a Canvas.
+    
+    1. DELETE the <div id="log"></div> element below. We don't want 
+       text logging anymore.
+    2. REPLACE it with an empty div that has the id "game-container".
+       Like this: <div id="game-container"></div>
+       
+    Why? When Phaser.js boots up, it will hunt for the ID "game-container", 
+    inject a literal video-game <canvas> tag inside it, and take total control 
+    of drawing pixels at 60 frames per second over that space.
+    ======================================================================
+    -->
+    <div id="game-container"></div>
+    <br>
+    <input type="text" id="topicInput" placeholder="Enter a research topic..." />
+    <button onclick="sendTopic()">▶ Run Research</button>
+
+
+    <div id="report-modal"
+        style="display: none; position: absolute; top: 10%; left: 10%; width: 80%; height: 80%; background: #000; border: 2px solid #00ff88; padding: 20px; z-index: 100;">
+        <button onclick="document.getElementById('report-modal').style.display='none'"
+            style="float: right;">Close</button>
+        <h2 style="color: #ffd700;">Research Report</h2>
+        <div id="report-content"
+            style="overflow-y: auto; height: 85%; white-space: pre-wrap; font-family: monospace; color: #00ff88;"></div>
+    </div>
+    <script src="/static/js/agents.js"></script>
+    <script src="/static/js/game.js"></script>
+    <script src="/static/js/websocket.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Environment & secrets — NEVER commit these
+.env
+*.db
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Chroma vector database (runtime generated)
+chroma_db/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Tiled editor backups
+*.tmx~
